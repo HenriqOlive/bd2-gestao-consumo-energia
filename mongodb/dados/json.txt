@@ -1,0 +1,145 @@
+--alertas--
+
+{
+  $jsonSchema: {
+    bsonType: 'object',
+    required: [
+      'tipo',
+      'id_unidade_consumo',
+      'valor_medido_kwh',
+      'limite_kwh',
+      'severidade',
+      'status'
+    ],
+    properties: {
+      tipo: {
+        'enum': [
+          'LIMITE_DIARIO_EXCEDIDO',
+          'LIMITE_MENSAL_EXCEDIDO'
+        ]
+      },
+      severidade: {
+        'enum': [
+          'BAIXA',
+          'MEDIA',
+          'ALTA'
+        ]
+      },
+      status: {
+        'enum': [
+          'ABERTO',
+          'RECONHECIDO',
+          'RESOLVIDO'
+        ]
+      },
+      notificacoes: {
+        bsonType: 'array'
+      }
+    }
+  }
+}
+
+--eventos_sensor--
+
+{
+  $jsonSchema: {
+    bsonType: 'object',
+    required: [
+      'id_sensor',
+      'tipo',
+      'data_hora'
+    ],
+    properties: {
+      tipo: {
+        bsonType: 'string'
+      },
+      data_hora: {
+        bsonType: 'date'
+      },
+      detalhes: {
+        bsonType: 'object'
+      }
+    }
+  }
+}
+
+
+--leituras_sensor--
+{
+  $jsonSchema: {
+    bsonType: 'object',
+    required: [
+      'id_sensor',
+      'id_unidade_consumo',
+      'data',
+      'total_kwh_dia',
+      'leituras'
+    ],
+    properties: {
+      id_sensor: {
+        bsonType: 'number'
+      },
+      id_unidade_consumo: {
+        bsonType: 'number'
+      },
+      data: {
+        bsonType: 'date'
+      },
+      total_kwh_dia: {
+        bsonType: 'number',
+        minimum: 0
+      },
+      leituras: {
+        bsonType: 'array',
+        minItems: 1,
+        items: {
+          bsonType: 'object',
+          required: [
+            'hora',
+            'kwh'
+          ],
+          properties: {
+            hora: {
+              bsonType: 'number',
+              minimum: 0,
+              maximum: 23
+            },
+            kwh: {
+              bsonType: 'number',
+              minimum: 0
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+--ordens_servico--
+{
+  $jsonSchema: {
+    bsonType: 'object',
+    required: [
+      'numero_os',
+      'id_sensor',
+      'tipo',
+      'status',
+      'aberta_em'
+    ],
+    properties: {
+      status: {
+        'enum': [
+          'ABERTA',
+          'EM_ANDAMENTO',
+          'AGUARDANDO_PECA',
+          'CONCLUIDA'
+        ]
+      },
+      historico: {
+        bsonType: 'array'
+      }
+    }
+  }
+}
+
+
