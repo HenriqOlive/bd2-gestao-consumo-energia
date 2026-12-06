@@ -1,12 +1,3 @@
--- =====================================================
--- 12_indices.sql — 5 índices criados pelo grupo, com justificativa e análise EXPLAIN
--- Executar DEPOIS dos scripts 01 a 07. NÃO altera nenhum dado: só ADICIONA índices.
--- Rodar UMA vez (rodar de novo dá erro de índice duplicado). Para desfazer, use o bloco do final.
--- Para cada índice: EXPLAIN antes -> CREATE INDEX -> EXPLAIN depois.
--- Como ler o EXPLAIN: coluna "type" (ALL = lê a tabela inteira; range/ref = usa índice),
---                     "key" (índice usado) e "rows" (quantas linhas o banco estima ler).
--- Os índices das chaves estrangeiras e dos UNIQUE já existem (criados pelo banco) e não contam aqui.
--- =====================================================
 USE consumo_energia;
 
 -- -----------------------------------------------------
